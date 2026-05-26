@@ -1,0 +1,52 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { PROFILE } from "~/data/profile";
+
+const facts = [
+  { label: "Currently", value: "Application Engineer, OnDemand" },
+  { label: "Education", value: "Industrial Engineering, Chulalongkorn University" },
+  { label: "Languages", value: "Thai (native) · English (professional)" },
+  { label: "Location", value: "Bangkok, Thailand" },
+  { label: "Open to", value: "Mid-level full-stack roles", accent: true },
+];
+---
+
+<section id="about" style="padding: 120px 0;">
+  <SectionHeader eyebrow="About">
+    Two and a half years, shipping in <span class="serif-i" style="color: var(--accent);">plain words</span>.
+  </SectionHeader>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 40px;">
+    <div class="about-grid">
+      <div style="display: flex; flex-direction: column; gap: 22px;">
+        {
+          PROFILE.about.map((para) => (
+            <p style="margin: 0; font-size: 18px; line-height: 1.65; color: var(--ink-2); text-wrap: pretty;">
+              {para}
+            </p>
+          ))
+        }
+      </div>
+      <div
+        style="padding: 32px 28px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--card-border); display: flex; flex-direction: column; gap: 24px;"
+      >
+        {
+          facts.map((f) => (
+            <div>
+              <div
+                class="mono"
+                style="font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px;"
+              >
+                {f.label}
+              </div>
+              <div
+                style={`font-size: 15px; color: ${f.accent ? "var(--accent)" : "var(--ink-2)"}; letter-spacing: -0.005em;`}
+              >
+                {f.value}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+---
+import { PROFILE } from "~/data/profile";
+---
+
+<section
+  id="contact"
+  style="padding: 120px 0 80px; position: relative; overflow: hidden;"
+>
+  <div
+    aria-hidden="true"
+    style="position: absolute; bottom: -300px; left: 50%; transform: translateX(-50%); width: 1000px; height: 600px; background: radial-gradient(ellipse at center top, rgba(168, 85, 247, 0.22) 0%, transparent 65%); pointer-events: none;"
+  >
+  </div>
+  <div
+    style="max-width: 980px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 1; text-align: center;"
+  >
+    <div
+      class="mono"
+      style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 10px;"
+    >
+      <span
+        style="width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent-glow);"
+      ></span>
+      Get in touch
+    </div>
+    <h2
+      style="margin: 24px 0 0; font-size: clamp(40px, 5vw, 76px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance;"
+    >
+      Hiring for a mid-level <br />
+      <span class="serif-i" style="color: var(--accent);">full-stack</span> role?
+    </h2>
+    <p
+      style="margin-top: 24px; font-size: 19px; color: var(--muted); max-width: 560px; margin-left: auto; margin-right: auto; text-wrap: pretty;"
+    >
+      I'm shipping the new shop project through Q2 and looking to start somewhere new in Q3 2026. The fastest way to reach me:
+    </p>
+    <div style="margin-top: 40px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button data-copy-email={PROFILE.email} class="btn-accent lg">
+        {PROFILE.email}
+      </button>
+      <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" class="btn-ghost lg">GitHub ↗</a>
+      <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" class="btn-ghost lg">LinkedIn ↗</a>
+    </div>
+    <div class="mono" style="margin-top: 56px; font-size: 13px; color: var(--muted);">
+      <span style="letter-spacing: 0.1em; text-transform: uppercase;">or call</span> · {PROFILE.phone}
+    </div>
+  </div>
+</section>

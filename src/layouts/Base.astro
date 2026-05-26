@@ -1,0 +1,116 @@
+---
+import "~/styles/global.css";
+import TopNav from "~/components/TopNav.astro";
+import Footer from "~/components/Footer.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Supanut Tansorajprasert — Full-stack engineer",
+  description = "I build production services end-to-end on Next.js, NestJS and GCP.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem("theme");
+        const sys = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", stored || sys);
+      })();
+    </script>
+  </head>
+  <body>
+    <TopNav />
+    <slot />
+    <Footer />
+
+    <script>
+      // Theme toggle wiring (delegated)
+      document.addEventListener("click", (e) => {
+        const target = e.target as HTMLElement;
+        const btn = target.closest<HTMLElement>("[data-theme-toggle]");
+        if (btn) {
+          const cur = document.documentElement.getAttribute("data-theme") || "light";
+          const next = cur === "dark" ? "light" : "dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("theme", next);
+          document
+            .querySelectorAll<HTMLElement>("[data-theme-icon-sun], [data-theme-icon-moon]")
+            .forEach((el) => {
+              const isSun = el.hasAttribute("data-theme-icon-sun");
+              el.style.display = next === "dark" ? (isSun ? "none" : "inline") : isSun ? "inline" : "none";
+            });
+        }
+        const scroll = target.closest<HTMLElement>("[data-scroll-to]");
+        if (scroll) {
+          e.preventDefault();
+          const id = scroll.getAttribute("data-scroll-to");
+          if (id === "top") {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          } else if (id) {
+            const el = document.getElementById(id);
+            if (el) {
+              const top = el.getBoundingClientRect().top + window.scrollY - 32;
+              window.scrollTo({ top, behavior: "smooth" });
+            }
+          }
+        }
+      });
+
+      // Sync theme icon on load
+      requestAnimationFrame(() => {
+        const cur = document.documentElement.getAttribute("data-theme") || "light";
+        document
+          .querySelectorAll<HTMLElement>("[data-theme-icon-sun], [data-theme-icon-moon]")
+          .forEach((el) => {
+            const isSun = el.hasAttribute("data-theme-icon-sun");
+            el.style.display = cur === "dark" ? (isSun ? "none" : "inline") : isSun ? "inline" : "none";
+          });
+      });
+
+      // Hero mouse-tilt
+      const hero = document.getElementById("hero-tilt");
+      if (hero) {
+        window.addEventListener("mousemove", (e) => {
+          const rect = hero.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          const dx = (e.clientX - cx) / rect.width;
+          const dy = (e.clientY - cy) / rect.height;
+          hero.style.setProperty("--mx", `${dx * 6}px`);
+          hero.style.setProperty("--my", `${dy * 6}px`);
+        });
+      }
+
+      // Copy email
+      const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+      if (copyBtn) {
+        const original = copyBtn.textContent;
+        copyBtn.addEventListener("click", () => {
+          const email = copyBtn.getAttribute("data-copy-email") || "";
+          navigator.clipboard?.writeText(email);
+          copyBtn.textContent = "Copied ✓";
+          setTimeout(() => {
+            copyBtn.textContent = original;
+          }, 1600);
+        });
+      }
+    </script>
+  </body>
+</html>

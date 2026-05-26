@@ -1,0 +1,94 @@
+---
+import type { Project } from "~/data/profile";
+import ProjectVisual from "./visuals/ProjectVisual.astro";
+
+interface Props { project: Project; }
+const { project } = Astro.props;
+
+const statusMeta = {
+  shipped: { color: "#22c55e", label: "Shipped" },
+  "in-progress": { color: "var(--accent)", label: "In progress" },
+  ongoing: { color: "var(--muted-2)", label: "Ongoing" },
+}[project.status];
+---
+
+<a href={`/projects/${project.id}`} class="proj-card">
+  <div style="padding: 16px;">
+    <div style="aspect-ratio: 5 / 3;">
+      <ProjectVisual id={project.id} size="card" />
+    </div>
+  </div>
+  <div style="padding: 12px 24px 28px; flex: 1; display: flex; flex-direction: column;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 12px;">
+      <span
+        class="mono"
+        style="font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);"
+        >{project.index}</span
+      >
+      <span
+        class="mono"
+        style="display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap;"
+      >
+        <span
+          style={`width: 6px; height: 6px; border-radius: 50%; background: ${statusMeta.color};`}
+        ></span>
+        {statusMeta.label}
+      </span>
+    </div>
+    <h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15;">
+      {project.title}
+    </h3>
+    <div style="margin-top: 6px; color: var(--muted); font-size: 13px;">{project.kicker}</div>
+    <p
+      style="margin-top: 14px; margin-bottom: 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); flex: 1; text-wrap: pretty;"
+    >
+      {project.summary}
+    </p>
+    <div
+      style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center;"
+    >
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        {
+          project.stack.slice(0, 3).map((s, i) => (
+            <>
+              {i > 0 && (
+                <span class="mono" style="font-size: 10px; color: var(--muted-2);">·</span>
+              )}
+              <span class="mono" style="font-size: 10px; color: var(--muted);">{s}</span>
+            </>
+          ))
+        }
+      </div>
+      <span
+        class="mono case-link"
+        style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); transition: color 200ms ease; display: inline-flex; align-items: center; gap: 6px;"
+      >
+        Case <span class="case-arrow" style="transition: transform 240ms ease;">→</span>
+      </span>
+    </div>
+  </div>
+</a>
+
+<style>
+  .proj-card {
+    background: var(--bg-2);
+    border-radius: 22px;
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    transition: all 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow: 0 1px 0 transparent;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    color: inherit;
+  }
+  .proj-card:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.08),
+      0 4px 16px rgba(168, 85, 247, 0.08);
+  }
+  .proj-card:hover .case-link { color: var(--accent); }
+  .proj-card:hover .case-arrow { transform: translateX(4px); }
+</style>

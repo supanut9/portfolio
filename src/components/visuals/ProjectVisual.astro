@@ -1,0 +1,14 @@
+---
+import VisualAuth from "./VisualAuth.astro";
+import VisualPromo from "./VisualPromo.astro";
+import VisualShop from "./VisualShop.astro";
+import VisualAdmin from "./VisualAdmin.astro";
+
+interface Props { id: "auth" | "promotion" | "shop" | "admin"; size?: "card" | "feature"; }
+const { id, size = "feature" } = Astro.props;
+---
+
+{id === "auth" && <VisualAuth size={size} />}
+{id === "promotion" && <VisualPromo size={size} />}
+{id === "shop" && <VisualShop size={size} />}
+{id === "admin" && <VisualAdmin size={size} />}

@@ -1,0 +1,82 @@
+---
+interface Props { size?: "card" | "feature"; }
+const { size = "feature" } = Astro.props;
+
+const BU_LIST = [
+  { name: "OD", full: "OnDemand", grad: "linear-gradient(135deg, #a855f7, #7c3aed)", apps: "4 apps" },
+  { name: "IG", full: "Ignite", grad: "linear-gradient(135deg, #c084fc, #a855f7)", apps: "3 apps" },
+  { name: "TC", full: "Tcaster", grad: "linear-gradient(135deg, #d8b4fe, #c084fc)", apps: "3 apps" },
+];
+const gradient = "radial-gradient(ellipse at 50% 60%, rgba(168, 85, 247, 0.18) 0%, transparent 60%)";
+---
+
+<div
+  style={`position: relative; width: 100%; height: 100%; background: var(--bg-3); border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border);`}
+>
+  <div aria-hidden="true" style={`position: absolute; inset: 0; background: ${gradient}; pointer-events: none;`}></div>
+
+  {size === "card" ? (
+    <div style="position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);">OAuth 2.0</div>
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 8px;">
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);"></span>
+          3 BUs
+        </div>
+      </div>
+      <div style="flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          {BU_LIST.map((bu) => (
+            <div class="mono" style={`width: 32px; height: 32px; border-radius: 8px; background: ${bu.grad}; box-shadow: 0 4px 12px rgba(168, 85, 247, 0.25); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 11px;`}>{bu.name}</div>
+          ))}
+        </div>
+        <div aria-hidden="true" style="flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--accent) 40%, var(--accent) 60%, transparent); opacity: 0.6; margin: 0 4px;"></div>
+        <div style="padding: 8px 10px; border-radius: 8px; background: linear-gradient(180deg, color-mix(in oklch, var(--bg-3) 92%, var(--accent)) 0%, var(--bg-3) 100%); border: 1px solid var(--card-border); box-shadow: 0 6px 18px rgba(168, 85, 247, 0.18); min-width: 0;">
+          <div class="mono" style="font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px;">jwt</div>
+          <div class="mono" style="font-size: 10px; color: var(--ink-2); letter-spacing: 0.02em;">eyJ…<span style="color: var(--accent);">sub</span></div>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <>
+      <div style="position: absolute; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: center;">
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);">OAuth 2.0 / OIDC</div>
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 8px;">
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);"></span>
+          Live · 3 BUs
+        </div>
+      </div>
+      <div style="position: absolute; top: 30%; left: 32px; display: flex; flex-direction: column; gap: 14px;">
+        {BU_LIST.map((bu) => (
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="mono" style={`width: 44px; height: 44px; border-radius: 12px; background: ${bu.grad}; box-shadow: 0 8px 24px rgba(168, 85, 247, 0.25); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 14px; letter-spacing: 0.04em;`}>{bu.name}</div>
+            <div style="font-size: 13px; color: var(--ink-2);">
+              <div>{bu.full}</div>
+              <div class="mono" style="font-size: 10px; color: var(--muted); margin-top: 2px;">{bu.apps}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <svg style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;" viewBox="0 0 400 300" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="lineGrad" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="var(--accent)" stop-opacity="0.1"></stop>
+            <stop offset="0.5" stop-color="var(--accent)" stop-opacity="0.7"></stop>
+            <stop offset="1" stop-color="var(--accent)" stop-opacity="0.1"></stop>
+          </linearGradient>
+        </defs>
+        <path d="M 90 110 Q 200 130 290 150" stroke="url(#lineGrad)" stroke-width="1.2" fill="none"></path>
+        <path d="M 90 150 Q 200 150 290 150" stroke="url(#lineGrad)" stroke-width="1.2" fill="none"></path>
+        <path d="M 90 190 Q 200 170 290 150" stroke="url(#lineGrad)" stroke-width="1.2" fill="none"></path>
+      </svg>
+      <div style="position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: 180px; background: linear-gradient(180deg, color-mix(in oklch, var(--bg-3) 96%, var(--accent)) 0%, var(--bg-3) 100%); border: 1px solid var(--card-border); border-radius: 14px; padding: 14px 16px; box-shadow: 0 16px 48px rgba(168, 85, 247, 0.18);">
+        <div class="mono" style="font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px;">access_token</div>
+        <div class="mono" style="font-size: 10.5px; color: var(--ink-2); line-height: 1.5; word-break: break-all; white-space: normal;">eyJhbGciOi<br />JIUzI1NiJ9.<span style="color: var(--accent);">eyJzdWIi</span>...</div>
+        <div class="mono" style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; font-size: 10px;">
+          <span style="color: var(--muted);">scope</span>
+          <span style="color: var(--ink-2);">openid email</span>
+        </div>
+      </div>
+    </>
+  )}
+</div>

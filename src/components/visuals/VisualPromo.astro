@@ -1,0 +1,60 @@
+---
+interface Props { size?: "card" | "feature"; }
+const { size = "feature" } = Astro.props;
+const PROMOS = [
+  { tag: "WELCOME10", off: "−10%", priority: 1 },
+  { tag: "BUNDLE2", off: "−฿200", priority: 2 },
+  { tag: "FLASH", off: "−15%", priority: 3 },
+];
+const gradient = "radial-gradient(ellipse at 30% 30%, rgba(168, 85, 247, 0.16) 0%, transparent 55%)";
+---
+
+<div style={`position: relative; width: 100%; height: 100%; background: var(--bg-3); border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border);`}>
+  <div aria-hidden="true" style={`position: absolute; inset: 0; background: ${gradient}; pointer-events: none;`}></div>
+
+  {size === "card" ? (
+    <div style="position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; gap: 8px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);">Stack · priority</div>
+        <span class="serif-i" style="font-size: 18px; color: var(--accent);">฿3,210</span>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 6px;">
+        {PROMOS.map((p, i) => (
+          <div style={`display: flex; justify-content: space-between; align-items: center; padding: 7px 10px; border-radius: 8px; background: ${i === 0 ? "linear-gradient(90deg, color-mix(in oklch, var(--accent) 14%, var(--bg-3)) 0%, var(--bg-3) 100%)" : "var(--bg-2)"}; border: 1px solid ${i === 0 ? "color-mix(in oklch, var(--accent) 40%, transparent)" : "var(--card-border)"}; opacity: ${1 - i * 0.1};`}>
+            <span class="mono" style="font-size: 10px; color: var(--ink); letter-spacing: 0.04em;">0{p.priority} {p.tag}</span>
+            <span style={`font-size: 11px; font-weight: 500; color: ${i === 0 ? "var(--accent)" : "var(--ink-2)"};`}>{p.off}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <>
+      <div style="position: absolute; top: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between;">
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);">cart.resolve()</div>
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 8px;">
+          <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow);"></span>
+          stackable · priority
+        </div>
+      </div>
+      <div style="position: absolute; top: 60px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; color: var(--ink-2); font-size: 12px;"><span>Math Course Bundle</span><span class="mono" style="color: var(--muted);">฿2,400</span></div>
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; color: var(--ink-2); font-size: 12px;"><span>Physics — Intensive</span><span class="mono" style="color: var(--muted);">฿1,800</span></div>
+      </div>
+      <div style="position: absolute; bottom: 80px; left: 24px; right: 24px; display: flex; flex-direction: column; gap: 8px;">
+        {PROMOS.map((p, i) => (
+          <div style={`display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-radius: 12px; background: ${i === 0 ? "linear-gradient(90deg, color-mix(in oklch, var(--accent) 14%, var(--bg-3)) 0%, var(--bg-3) 100%)" : "var(--bg-2)"}; border: 1px solid ${i === 0 ? "color-mix(in oklch, var(--accent) 40%, transparent)" : "var(--card-border)"}; transform: translateX(${i * 6}px); opacity: ${1 - i * 0.12};`}>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span class="mono" style="font-size: 9px; color: var(--muted); letter-spacing: 0.1em;">0{p.priority}</span>
+              <span class="mono" style="font-size: 11px; color: var(--ink); letter-spacing: 0.04em;">{p.tag}</span>
+            </div>
+            <span style={`font-size: 13px; font-weight: 500; color: ${i === 0 ? "var(--accent)" : "var(--ink-2)"};`}>{p.off}</span>
+          </div>
+        ))}
+      </div>
+      <div style="position: absolute; bottom: 20px; left: 24px; right: 24px; display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 1px solid var(--rule);">
+        <div class="mono" style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);">Total</div>
+        <span class="serif-i" style="font-size: 22px; color: var(--accent);">฿3,210</span>
+      </div>
+    </>
+  )}
+</div>

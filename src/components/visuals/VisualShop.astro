@@ -1,0 +1,52 @@
+---
+interface Props { size?: "card" | "feature"; }
+const { size = "feature" } = Astro.props;
+const gradient = "radial-gradient(ellipse at 80% 0%, rgba(168, 85, 247, 0.14) 0%, transparent 55%)";
+const featureGrid = [{ accent: true }, {}, {}, {}, { accent: true }, {}] as { accent?: boolean }[];
+const cardGrid = [true, false, false];
+---
+
+<div style={`position: relative; width: 100%; height: 100%; background: var(--bg-3); border-radius: 18px; overflow: hidden; border: 1px solid var(--card-border);`}>
+  <div aria-hidden="true" style={`position: absolute; inset: 0; background: ${gradient}; pointer-events: none;`}></div>
+
+  {size === "card" ? (
+    <div style="position: absolute; inset: 0; padding: 16px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="display: flex; align-items: center; gap: 8px; padding: 7px 10px; background: var(--bg-2); border: 1px solid var(--card-border); border-radius: 8px;">
+        <span class="mono" style="font-size: 10px; color: var(--muted);">⌕</span>
+        <span class="mono" style="font-size: 10px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis;">"calculus prep"</span>
+        <span class="mono" style="margin-left: auto; padding: 2px 6px; border-radius: 999px; background: color-mix(in oklch, var(--accent) 14%, transparent); color: var(--accent); font-size: 8.5px; letter-spacing: 0.08em;">VECTOR</span>
+      </div>
+      <div style="flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;">
+        {cardGrid.map((accent) => (
+          <div style={`background: ${accent ? "linear-gradient(135deg, color-mix(in oklch, var(--accent) 25%, var(--bg-3)) 0%, var(--bg-3) 100%)" : "var(--bg-2)"}; border: 1px solid var(--card-border); border-radius: 8px; padding: 8px; position: relative; display: flex; flex-direction: column; justify-content: space-between;`}>
+            {accent && <span class="mono" style="position: absolute; top: 4px; right: 4px; font-size: 8px; color: var(--accent); letter-spacing: 0.06em;">★</span>}
+            <div style={`width: 100%; height: 18px; background: ${accent ? "color-mix(in oklch, var(--accent) 30%, transparent)" : "var(--rule)"}; border-radius: 4px;`}></div>
+            <div style="height: 3px; width: 70%; background: var(--rule-2); border-radius: 2px; margin-top: 4px;"></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  ) : (
+    <>
+      <div style="position: absolute; top: 20px; left: 24px; right: 24px;">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: var(--bg-2); border: 1px solid var(--card-border); border-radius: 10px;">
+          <span style="width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--muted); display: inline-block; position: relative; flex: none;"></span>
+          <span class="mono" style="font-size: 11px; color: var(--ink-2);">"physics problems calculus prep"</span>
+          <span class="mono" style="margin-left: auto; padding: 2px 8px; border-radius: 999px; background: color-mix(in oklch, var(--accent) 14%, transparent); color: var(--accent); font-size: 9px; letter-spacing: 0.1em;">VECTOR</span>
+        </div>
+      </div>
+      <div style="position: absolute; top: 72px; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 10px;">
+        {featureGrid.map((g) => (
+          <div style={`background: ${g.accent ? "linear-gradient(135deg, color-mix(in oklch, var(--accent) 25%, var(--bg-3)) 0%, var(--bg-3) 100%)" : "var(--bg-2)"}; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden;`}>
+            {g.accent && <span class="mono" style="position: absolute; top: 8px; right: 8px; font-size: 9px; color: var(--accent); letter-spacing: 0.08em;">★ MATCH</span>}
+            <div style={`width: 100%; height: 36px; background: ${g.accent ? "color-mix(in oklch, var(--accent) 30%, transparent)" : "var(--rule)"}; border-radius: 6px;`}></div>
+            <div>
+              <div style="height: 6px; width: 70%; background: var(--rule-2); border-radius: 3px;"></div>
+              <div style="height: 6px; width: 40%; background: var(--rule); border-radius: 3px; margin-top: 4px;"></div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </>
+  )}
+</div>

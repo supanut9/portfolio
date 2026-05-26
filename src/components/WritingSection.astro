@@ -1,0 +1,88 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+---
+
+<section id="writing" style="padding: 120px 0;">
+  <SectionHeader
+    eyebrow="Writing"
+    kicker="Short essays on the things I had to think hard about. Markdown + frontmatter, parsed from src/content/posts/ via Astro content collections."
+  >
+    Notes from <span class="serif-i" style="color: var(--accent);">shipping</span> production services.
+  </SectionHeader>
+  <div style="max-width: 1320px; margin: 0 auto; padding: 0 40px;">
+    <div class="proj-grid">
+      {
+        posts.map((p) => (
+          <a href={`/writing/${p.id}`} class="post-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+              <span class="badge">{p.data.category}</span>
+              <span
+                class="mono"
+                style="font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);"
+              >
+                {p.data.reading}
+              </span>
+            </div>
+            <h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.2; color: var(--ink);">
+              {p.data.title}
+            </h3>
+            <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: var(--ink-2); flex: 1; text-wrap: pretty;">
+              {p.data.excerpt}
+            </p>
+            <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center;">
+              <span class="mono" style="font-size: 11px; color: var(--muted);">{fmt(p.data.date)}</span>
+              <span
+                class="mono read-link"
+                style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; transition: color 200ms ease;"
+              >
+                Read <span class="read-arrow" style="transition: transform 240ms ease;">→</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+    <div style="margin-top: 32px; text-align: center;">
+      <span
+        class="mono"
+        style="font-size: 12px; color: var(--muted); letter-spacing: 0.08em;"
+      >
+        /writing — Astro content collection · {posts.length}{" "}
+        {posts.length === 1 ? "post" : "posts"}
+      </span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .post-card {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 18px;
+    background: var(--bg-2);
+    border: 1px solid var(--card-border);
+    transition: all 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    box-shadow: 0 1px 0 transparent;
+    height: 100%;
+    color: inherit;
+    cursor: pointer;
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.06),
+      0 4px 16px rgba(168, 85, 247, 0.08);
+  }
+  .post-card:hover .read-link { color: var(--accent); }
+  .post-card:hover .read-arrow { transform: translateX(4px); }
+</style>

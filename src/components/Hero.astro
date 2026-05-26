@@ -1,0 +1,82 @@
+---
+import HeroOrb from "./HeroOrb.astro";
+import { PROFILE } from "~/data/profile";
+
+const stats = [
+  { value: "2.5y", label: "Building" },
+  { value: "~10", label: "Client apps on SSO" },
+  { value: "3", label: "Solo projects" },
+  { value: "1", label: "Pipeline I own" },
+];
+---
+
+<section
+  id="top"
+  style="position: relative; min-height: 100vh; padding: 120px 0 80px; overflow: hidden;"
+>
+  <HeroOrb />
+
+  <div
+    id="hero-tilt"
+    style="position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 0 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 10vh;"
+  >
+    <div
+      style="display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px 8px 12px; border-radius: 999px; background: color-mix(in oklch, var(--bg) 70%, transparent); backdrop-filter: blur(14px) saturate(180%); border: 1px solid var(--card-border); font-size: 12px; margin-bottom: 36px; white-space: nowrap;"
+    >
+      <span
+        style="width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);"
+      ></span>
+      <span style="color: var(--ink-2);">Available Q3 2026</span>
+      <span style="width: 1px; height: 12px; background: var(--rule-2);"></span>
+      <span style="color: var(--muted);">Mid-level full-stack</span>
+    </div>
+
+    <h1
+      style="margin: 0; font-size: clamp(56px, 8.5vw, 128px); font-weight: 500; letter-spacing: -0.045em; line-height: 0.94; max-width: 1080px; transform: translate(var(--mx, 0), var(--my, 0)); transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1); text-wrap: balance;"
+    >
+      I build <span
+        class="serif-i"
+        style="background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.05em;"
+        >quiet</span
+      > services<br />
+      that ship <span class="serif-i" style="color: var(--muted);">on time.</span>
+    </h1>
+
+    <p
+      style="margin-top: 36px; margin-bottom: 0; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 640px; text-wrap: pretty;"
+    >
+      {PROFILE.lede}
+    </p>
+
+    <div style="margin-top: 44px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+      <a href="/#work" data-scroll-to="work" class="btn-accent lg">
+        See selected work <span class="mono">→</span>
+      </a>
+      <a href="/#contact" data-scroll-to="contact" class="btn-ghost lg">Get in touch</a>
+    </div>
+
+    <div
+      style="margin-top: 80px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; width: 100%; max-width: 880px; padding: 32px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);"
+    >
+      {
+        stats.map((s, i) => (
+          <div
+            style={`text-align: center; padding: 0 16px; ${i < 3 ? "border-right: 1px solid var(--rule);" : ""}`}
+          >
+            <div
+              style="font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -0.02em; color: var(--ink);"
+            >
+              {s.value}
+            </div>
+            <div
+              class="mono"
+              style="font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 6px;"
+            >
+              {s.label}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

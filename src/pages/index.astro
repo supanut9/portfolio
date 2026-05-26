@@ -1,0 +1,40 @@
+---
+import Base from "~/layouts/Base.astro";
+import Hero from "~/components/Hero.astro";
+import SectionHeader from "~/components/SectionHeader.astro";
+import FeaturedProject from "~/components/FeaturedProject.astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import PlatformBand from "~/components/PlatformBand.astro";
+import WritingSection from "~/components/WritingSection.astro";
+import StackBlock from "~/components/StackBlock.astro";
+import AboutBlock from "~/components/AboutBlock.astro";
+import ContactBlock from "~/components/ContactBlock.astro";
+import { PROJECTS } from "~/data/profile";
+
+const [featured, ...rest] = PROJECTS;
+---
+
+<Base>
+  <Hero />
+
+  <section id="work" style="padding: 80px 0 40px;">
+    <SectionHeader
+      eyebrow="Selected work"
+      kicker="Featured project first, then three more from the last two and a half years at OnDemand."
+    >
+      Services I've shipped — <span class="serif-i" style="color: var(--accent);">end-to-end</span>.
+    </SectionHeader>
+    <FeaturedProject project={featured} />
+    <div style="max-width: 1320px; margin: 0 auto; padding: 0 40px;">
+      <div class="proj-grid">
+        {rest.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <PlatformBand />
+  <WritingSection />
+  <StackBlock />
+  <AboutBlock />
+  <ContactBlock />
+</Base>

@@ -1,0 +1,90 @@
+---
+import type { Project } from "~/data/profile";
+import ProjectVisual from "./visuals/ProjectVisual.astro";
+
+interface Props { project: Project; }
+const { project } = Astro.props;
+---
+
+<div style="max-width: 1320px; margin: 0 auto; padding: 0 40px; margin-bottom: 120px;">
+  <div
+    class="feat-grid"
+    style="padding: 48px; border-radius: 28px; background: var(--bg-2); border: 1px solid var(--card-border); position: relative; overflow: hidden;"
+  >
+    <div
+      aria-hidden="true"
+      style="position: absolute; top: -120px; right: -120px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 70%); pointer-events: none;"
+    >
+    </div>
+
+    <div style="position: relative; z-index: 1;">
+      <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+        <span
+          class="mono"
+          style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);"
+          >Featured · {project.index}</span
+        >
+        <span style="width: 4px; height: 4px; border-radius: 50%; background: var(--muted-2);"></span>
+        <span
+          class="mono"
+          style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);"
+          >{project.period}</span
+        >
+      </div>
+      <h3
+        style="margin: 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.03;"
+      >
+        <a href={`/projects/${project.id}`} style="color: inherit;">{project.title}</a>
+      </h3>
+      <div class="serif-i" style="margin-top: 14px; font-size: 22px; color: var(--accent); line-height: 1.3;">
+        {project.kicker}
+      </div>
+      <p
+        style="margin-top: 24px; font-size: 16px; line-height: 1.6; color: var(--ink-2); max-width: 520px; text-wrap: pretty;"
+      >
+        {project.summary}
+      </p>
+
+      <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;">
+        {
+          project.stats.slice(0, 4).map((s) => (
+            <div style="padding-top: 14px; border-top: 1px solid var(--rule);">
+              <div style="font-size: 22px; font-weight: 500; letter-spacing: -0.02em;">{s.value}</div>
+              <div
+                class="mono"
+                style="font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 4px;"
+              >
+                {s.label}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 6px;">
+        {
+          project.stack.map((s) => (
+            <span
+              class="mono"
+              style="font-size: 11px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--card-border); color: var(--ink-2); white-space: nowrap; background: var(--bg-3);"
+            >
+              {s}
+            </span>
+          ))
+        }
+      </div>
+
+      <div style="margin-top: 32px;">
+        <a href={`/projects/${project.id}`} class="btn-accent">
+          Read case study <span class="mono">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div
+      style="position: relative; aspect-ratio: 1 / 1; max-width: 560px; justify-self: end; width: 100%;"
+    >
+      <ProjectVisual id={project.id} size="feature" />
+    </div>
+  </div>
+</div>
